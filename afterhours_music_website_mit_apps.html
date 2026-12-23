@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFTERHOURS — Music Experience</title>
+<style>
+:root{--red:#ff174f;--pink:#ff2b83;--bg:#07070b;--muted:#a6a6b2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Inter,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+.ambient{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 70% 30%,#50112d 0,transparent 42%),radial-gradient(ellipse at 20% 80%,#171c45 0,transparent 45%),#07070b;animation:glow 8s ease-in-out infinite alternate}
+@keyframes glow{to{filter:hue-rotate(35deg);transform:scale(1.08)}}
+#backdrop{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:.19;z-index:-1;display:none}
+main{width:min(1100px,92%);margin:0 auto;padding:30px 0 45px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:42px}
+.logo{font-weight:900;letter-spacing:5px;font-size:15px}.logo span{color:var(--red)}
+.status{font-size:11px;color:#c5c5ce;letter-spacing:2px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff315e;margin-right:8px;box-shadow:0 0 12px var(--red)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center}
+.visual{position:relative;min-height:470px;border:1px solid #ffffff20;border-radius:22px;overflow:hidden;background:linear-gradient(145deg,#321225,#101322 55%,#09090e);box-shadow:0 20px 90px #000a,0 0 35px #ff174f18}
+.visual:before,.visual:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}
+.visual:before{width:280px;height:280px;background:#ff174f33;top:-80px;right:-60px}.visual:after{width:240px;height:240px;background:#3a67ff30;bottom:-80px;left:-60px}
+.visual-inner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:25px;z-index:1}
+.visual-top{display:flex;justify-content:space-between;color:#ddd;font-size:10px;letter-spacing:2px}
+.cover-wrap{display:grid;place-items:center;flex:1}
+.cover{width:min(270px,72%);aspect-ratio:1;border-radius:14px;background:linear-gradient(140deg,#171820,#492033 55%,#090a10);display:grid;place-items:center;box-shadow:0 20px 65px #000b;border:1px solid #ffffff30;position:relative;overflow:hidden}
+.cover:before{content:"";position:absolute;width:170%;height:45%;background:linear-gradient(90deg,transparent,#ffffff20,transparent);transform:rotate(-35deg);animation:shine 5s infinite}
+@keyframes shine{0%,35%{translate:-100% 0}75%,100%{translate:100% 0}}
+.cover-mark{font-size:70px;font-weight:900;letter-spacing:-8px;color:#fff;text-shadow:0 0 30px #ff174f88}
+.cover-sub{position:absolute;bottom:18px;font-size:9px;letter-spacing:4px;color:#ddd}
+.visual-bottom{display:flex;justify-content:space-between;align-items:end;font-size:10px;color:#ddd;letter-spacing:2px}
+.equalizer{display:flex;gap:4px;height:24px;align-items:end}.equalizer i{display:block;width:3px;background:var(--red);border-radius:3px;height:35%;animation:eq .7s ease-in-out infinite alternate}.equalizer i:nth-child(2){animation-delay:.2s}.equalizer i:nth-child(3){animation-delay:.4s}.equalizer i:nth-child(4){animation-delay:.1s}.equalizer.paused i{animation-play-state:paused}
+@keyframes eq{to{height:100%}}
+.eyebrow{font-size:11px;letter-spacing:4px;color:var(--red);font-weight:700;margin-bottom:15px}
+h1{font-size:clamp(35px,5vw,58px);line-height:.98;margin:0 0 15px;letter-spacing:-2px}
+.artist{color:#aaa;font-size:16px;margin-bottom:28px}
+.platforms{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px}
+.platform{border:1px solid #ffffff24;background:#ffffff08;color:#ddd;padding:10px 13px;border-radius:8px;font-size:11px;cursor:pointer;transition:.2s}
+.connect-panel{margin:0 0 18px;padding:15px;background:#ffffff06;border:1px solid #ffffff18;border-radius:13px}
+.connect-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:10px;letter-spacing:2px;font-weight:800}
+.connect-caption{color:#888;font-size:9px;letter-spacing:1px}
+.connect-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.connect-btn{display:flex;align-items:center;gap:10px;text-align:left;background:#ffffff08;border:1px solid #ffffff17;border-radius:9px;padding:10px;color:#fff;cursor:pointer;min-width:0}
+.connect-btn:hover{border-color:#ff174f88;background:#ff174f12}
+.connect-btn>span:nth-child(2){display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.connect-btn b{font-size:11px;font-weight:700}.connect-btn small{font-size:9px;color:#999}.connect-btn strong{color:var(--red);font-size:17px}
+.app-icon{width:27px;height:27px;display:grid;place-items:center;border-radius:7px;background:#ffffff14;font-weight:900;font-size:15px}
+.spotify{color:#1ed760}.youtube{color:#ff3344}.soundcloud{color:#ff8a24}.amazon{color:#53b9e8}.apple{color:#fff}
+.connect-hint{margin:11px 0 0;color:#888;font-size:10px;line-height:1.5}
+@media(max-width:420px){.connect-grid{grid-template-columns:1fr}}
+.platform:hover,.platform.active{border-color:var(--red);color:white;background:#ff174f20;box-shadow:0 0 18px #ff174f20}
+.player{background:#ffffff08;border:1px solid #ffffff18;border-radius:14px;padding:17px}
+.time-row{display:flex;justify-content:space-between;color:#aaa;font-size:10px;margin-bottom:9px}
+input[type=range]{width:100%;accent-color:var(--red);cursor:pointer}
+.controls{display:flex;align-items:center;justify-content:center;gap:25px;margin-top:12px}
+.ctrl{border:0;background:none;color:white;font-size:20px;cursor:pointer}.play{width:52px;height:52px;border-radius:50%;background:var(--red);color:white;font-size:19px;box-shadow:0 0 28px #ff174f66}
+.track-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.upload{font-size:11px;color:#bbb;border:1px dashed #ffffff35;padding:10px 12px;border-radius:8px;cursor:pointer}
+.upload input{display:none}
+footer{display:flex;justify-content:space-between;gap:15px;margin-top:28px;color:#777;font-size:10px;letter-spacing:1px}
+.note{margin-top:24px;color:#888;font-size:11px;line-height:1.6}
+@media(max-width:760px){main{padding-top:22px}.hero{grid-template-columns:1fr;gap:25px}.visual{min-height:350px}.cover{width:210px}header{margin-bottom:25px}footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="ambient"></div><video id="backdrop" autoplay muted loop playsinline></video>
+<main>
+<header><div class="logo">AFTER<span>HOURS</span></div><div class="status"><i class="dot"></i>NOW PLAYING EXPERIENCE</div></header>
+<section class="hero">
+<div class="visual">
+ <div class="visual-inner">
+  <div class="visual-top"><span>AFTERHOURS / VISUALIZER</span><span>VOL. 001</span></div>
+  <div class="cover-wrap"><div class="cover"><div class="cover-mark">A/H</div><div class="cover-sub">FEEL THE MUSIC</div></div></div>
+  <div class="visual-bottom"><span>NO SKIP. JUST VIBES.</span><div class="equalizer" id="eq"><i></i><i></i><i></i><i></i></div></div>
+ </div>
+</div>
+<div class="info">
+ <div class="eyebrow">YOUR NIGHT. YOUR SOUND.</div>
+ <h1 id="trackTitle">Moonlight</h1>
+ <div class="artist" id="artist">XXXTENTACION</div>
+ <div class="platforms">
+  <button class="platform active" data-platform="Spotify">Spotify</button>
+  <button class="platform" data-platform="YouTube Music">YouTube Music</button>
+  <button class="platform" data-platform="SoundCloud">SoundCloud</button>
+  <button class="platform" data-platform="Amazon Music">Amazon Music</button>
+  <button class="platform" data-platform="Apple Music">Apple Music</button>
+ </div>
+ <section class="connect-panel">
+  <div class="connect-heading"><span>DEINE MUSIK-APPS</span><span class="connect-caption">KONTO VERKNÜPFEN</span></div>
+  <div class="connect-grid">
+   <button class="connect-btn" data-app="Spotify" data-url="https://accounts.spotify.com/login"><span class="app-icon spotify">●</span><span><b>Spotify</b><small class="connect-state">Nicht verbunden</small></span><strong>＋</strong></button>
+   <button class="connect-btn" data-app="YouTube Music" data-url="https://accounts.google.com/"><span class="app-icon youtube">▶</span><span><b>YouTube Music</b><small class="connect-state">Nicht verbunden</small></span><strong>＋</strong></button>
+   <button class="connect-btn" data-app="SoundCloud" data-url="https://soundcloud.com/signin"><span class="app-icon soundcloud">☁</span><span><b>SoundCloud</b><small class="connect-state">Nicht verbunden</small></span><strong>＋</strong></button>
+   <button class="connect-btn" data-app="Amazon Music" data-url="https://music.amazon.de/"><span class="app-icon amazon">a</span><span><b>Amazon Music</b><small class="connect-state">Nicht verbunden</small></span><strong>＋</strong></button>
+   <button class="connect-btn" data-app="Apple Music" data-url="https://music.apple.com/"><span class="app-icon apple">♫</span><span><b>Apple Music</b><small class="connect-state">Nicht verbunden</small></span><strong>＋</strong></button>
+  </div>
+  <p class="connect-hint" id="connectHint">Wähle „Verbinden“, um den jeweiligen Musikdienst zu öffnen. Eine echte Kontoverknüpfung benötigt noch die offizielle OAuth/API-Einrichtung.</p>
+ </section>
+ <div class="player">
+  <div class="time-row"><span id="current">0:00</span><span id="duration">0:00</span></div>
+  <input id="seek" type="range" min="0" max="100" value="0">
+  <div class="controls">
+   <button class="ctrl" id="back" aria-label="10 Sekunden zurück">↶</button>
+   <button class="ctrl play" id="play" aria-label="Abspielen">▶</button>
+   <button class="ctrl" id="forward" aria-label="10 Sekunden vor">↷</button>
+  </div>
+ </div>
+ <div class="track-actions">
+  <label class="upload">＋ EIGENEN SONG LADEN<input id="audioFile" type="file" accept="audio/*"></label>
+  <label class="upload">＋ HINTERGRUNDVIDEO<input id="videoFile" type="file" accept="video/*"></label>
+ </div>
+ <div class="note" id="platformNote">Wähle eine Plattform aus oder lade deine eigene Audiodatei hoch. Die Plattform-Schaltflächen sind in dieser Vorlage zunächst nur Design-Auswahl.</div>
+ <audio id="audio"></audio>
+</div>
+</section>
+<footer><span>AFTERHOURS © 2026</span><span>MADE FOR MUSIC LOVERS</span></footer>
+</main>
+<script>
+const audio=document.getElementById('audio'), play=document.getElementById('play'), seek=document.getElementById('seek');
+const current=document.getElementById('current'), duration=document.getElementById('duration'), eq=document.getElementById('eq');
+const fmt=s=>{if(!isFinite(s))return '0:00';return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')};
+function toggle(){if(!audio.src){document.getElementById('platformNote').textContent='Lade zuerst eine Audiodatei hoch, damit der Player Musik abspielen kann.';return}
+ if(audio.paused)audio.play();else audio.pause()}
+play.addEventListener('click',toggle);
+audio.addEventListener('play',()=>{play.textContent='Ⅱ';eq.classList.remove('paused')});
+audio.addEventListener('pause',()=>{play.textContent='▶';eq.classList.add('paused')});
+audio.addEventListener('loadedmetadata',()=>duration.textContent=fmt(audio.duration));
+audio.addEventListener('timeupdate',()=>{current.textContent=fmt(audio.currentTime);if(audio.duration)seek.value=audio.currentTime/audio.duration*100});
+seek.addEventListener('input',()=>{if(audio.duration)audio.currentTime=seek.value/100*audio.duration});
+document.getElementById('back').onclick=()=>audio.currentTime=Math.max(0,audio.currentTime-10);
+document.getElementById('forward').onclick=()=>audio.currentTime=Math.min(audio.duration||0,audio.currentTime+10);
+document.getElementById('audioFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;audio.src=URL.createObjectURL(f);document.getElementById('trackTitle').textContent=f.name.replace(/\.[^.]+$/,'');document.getElementById('artist').textContent='LOCAL AUDIO';audio.play().catch(()=>{});});
+document.getElementById('videoFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const v=document.getElementById('backdrop');v.src=URL.createObjectURL(f);v.style.display='block';});
+document.querySelectorAll('.platform').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.platform').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('platformNote').textContent=b.dataset.platform+' ausgewählt. Für echte Wiedergabe über diesen Dienst ist eine offizielle Einbindung bzw. ein entsprechender Link/API-Zugang nötig.';}));
+document.querySelectorAll('.connect-btn').forEach(b=>b.addEventListener('click',()=>{
+ const app=b.dataset.app;
+ window.open(b.dataset.url,'_blank','noopener,noreferrer');
+ document.getElementById('connectHint').textContent='Die '+app+'-Anmeldeseite wurde geöffnet. Dein Konto ist noch nicht mit dieser Website verknüpft; dafür muss die offizielle OAuth/API-Verbindung eingerichtet werden.';
+}));
+</script>
+</body></html>
